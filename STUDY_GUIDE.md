@@ -147,16 +147,16 @@ Library yang dipakai:
 
 | Import | Peran |
 | --- | --- |
-| `Path` dari `pathlib` | Mengakses file dan folder pada versi notebook corpus saat ini. |
+| `os` | Mengakses folder dan menggabungkan path dengan `os.path.join()`. |
 | `Counter` | Memeriksa jumlah kemunculan unit di dalam chunk. |
-| `hashlib` | Membuat hash PDF, teks, ID chunk, dan versi korpus. |
+| `hashlib` | Memeriksa hash PDF sumber agar sesuai dengan aturan koordinat. |
 | `json` | Membaca atau menulis data JSON. |
 | `re` | Mencocokkan pola teks, misalnya spasi berlebih dan nomor daftar. |
 | `unicodedata` | Menormalkan karakter Unicode. |
 | `pymupdf` | Membuka PDF dan mengambil teks beserta koordinatnya. |
 | `AutoTokenizer` | Memuat tokenizer E5 untuk menghitung panjang chunk. |
 
-Notebook QA menggunakan `os.path` dan `open`; notebook corpus yang dijelaskan di sini masih menggunakan `pathlib`.
+Kedua notebook menggunakan string path, `os.path`, dan `open` untuk mengakses file.
 
 Pengaturan penting:
 
@@ -179,7 +179,6 @@ Urutan kerjanya:
 3. Pilih PDF otomatis jika hanya ada satu, atau gunakan `PDF_FILENAME`.
 4. Baca seluruh file ke `pdf_bytes`.
 5. Hitung hash dan cocokkan dengan `EXPECTED_PDF_SHA256`.
-6. Pastikan folder sumber dan output terpisah, bukan saling berada di dalamnya.
 
 Hash diperiksa karena koordinat di blok berikutnya khusus untuk salinan buku tertentu. PDF dengan isi atau tata letak berbeda memerlukan pemeriksaan ulang aturan ekstraksi.
 
@@ -328,18 +327,16 @@ Setiap blok PDF mulai dengan `runs` yang baru. Karena itu, kalimat yang terpecah
 
 **`quality_flags(page_number, text, spec)`** menggabungkan flag dari aturan layout dengan flag berdasarkan halaman atau isi teks.
 
-Contohnya, bagian COVID-19 diberi penanda panduan kesehatan historis dan sensitif terhadap waktu. Halaman aplikasi atau kontak diberi penanda catatan historis. Beberapa potongan dengan transkripsi atau klaim yang perlu ditinjau mendapat flag khusus.
+Contohnya, bagian COVID-19, aplikasi, dan kontak diberi penanda catatan historis dan sensitif terhadap waktu. Beberapa potongan dengan transkripsi atau klaim yang perlu ditinjau mendapat flag khusus.
 
 | Contoh flag | Maksudnya untuk review |
 | --- | --- |
 | `TIME_SENSITIVE` | Informasinya dapat berubah seiring waktu. |
-| `HISTORICAL_HEALTH_GUIDANCE` | Teks mengikuti panduan kesehatan pada sumber historis. |
 | `HISTORICAL_RECORD` | Teks dicatat sebagai informasi dalam buku, misalnya kontak atau aplikasi. |
-| `SOURCE_ATTRIBUTION_REQUIRED` | Pernyataan perlu dihubungkan dengan sumbernya. |
 | `SOURCE_AMBIGUOUS` | Ada bagian sumber yang ambigu. |
 | `DUBIOUS_SOURCE` | Ada klaim sumber yang perlu diperiksa. |
 | `INCOMPLETE_SOURCE` | Bagian sumber tidak lengkap. |
-| `NO_ABSOLUTE_PROTECTION_CLAIM` | Jangan menafsirkan materi sebagai jaminan perlindungan mutlak. |
+| `SOURCE_SENSITIVE` | Ada bagian isi sumber yang memerlukan perhatian saat review. |
 
 `set` mencegah flag yang sama tersimpan berulang. Hasil akhirnya diurutkan agar urutan metadata konsisten.
 
@@ -382,10 +379,10 @@ Ada aturan konteks tambahan untuk bagian di dalam bangunan, di dalam mobil, dan 
 Format ID unit:
 
 ```text
-BNPB-<hash PDF pendek>-p<halaman>-u<urutan>-<hash teks pendek>
+BNPB-p<halaman>-u<urutan>
 ```
 
-`p016` berarti halaman PDF 16. `u003` berarti unit ketiga pada halaman itu. Hash teks membantu membedakan unit ketika isinya berubah.
+`BNPB-p016-u003` berarti unit ketiga pada halaman PDF 16. ID mengikuti halaman dan urutan unit, sehingga dapat berubah jika aturan ekstraksi berubah.
 
 Isi satu unit:
 
@@ -429,7 +426,7 @@ halaman PDF, topik, fase, subbagian, konteks, jenis materi, flag
 
 Dua unit boleh digabung hanya jika seluruh nilai itu sama. Contohnya, instruksi sebelum bencana tidak digabung dengan instruksi setelah bencana.
 
-**`make_chunk(items)`** menyalin metadata dari unit pertama, mengumpulkan `unit_ids`, menggabungkan teks dengan baris baru, membuat `retrieval_text`, menghitung token, dan membuat ID chunk dari hash daftar ID unit.
+**`make_chunk(items)`** menyalin metadata dari unit pertama, mengumpulkan `unit_ids`, menggabungkan teks dengan baris baru, membuat `retrieval_text`, dan menghitung token. Setelah seluruh chunk terbentuk, loop memberi ID berurutan seperti `chunk-001` dan `chunk-002`.
 
 Loop penggabungannya memakai `current_units` sebagai kumpulan yang sedang dibangun:
 
@@ -454,7 +451,7 @@ Penggabungan mengikuti urutan unit yang tersedia. Tidak ada pemotongan unit, ove
 
 **Hasil blok:** `chunks`, masing-masing memiliki `unit_ids`, `text`, `retrieval_text`, dan `token_count`, beserta metadata sumbernya.
 
-### C9. Memvalidasi hasil dan memberi versi korpus
+### C9. Memvalidasi hasil
 
 **Lokasi:** sel kode ke-9, ID `corpus-17`.
 
@@ -472,11 +469,9 @@ Bagian berikutnya memeriksa chunk:
 
 `represented = Counter()` menghitung berapa kali setiap unit masuk ke chunk. Semua unit aktif harus muncul **tepat sekali**. Nilai nol berarti unit hilang; nilai lebih dari satu berarti unit terulang.
 
-Terakhir, kode membuat `corpus_version` dari hash data sumber, tokenizer, konfigurasi token, unit, dan chunk. Nilai versi yang sama ditambahkan ke semua unit dan chunk.
+Validasi struktur belum membuktikan semua kalimat sudah benar secara isi. Karena itu, status review tetap `pending_group_review`.
 
-Versi membantu mengenali kumpulan hasil pemrosesan. Versi bukan penilaian kualitas, dan validasi struktur tidak membuktikan semua kalimat sudah benar secara isi. Karena itu, status review tetap `pending_group_review`.
-
-**Hasil blok:** unit dan chunk yang sudah divalidasi serta memiliki `corpus_version`. Tidak ada manifest terpisah yang dibuat.
+**Hasil blok:** unit dan chunk yang sudah divalidasi. Tidak ada hash versi korpus atau manifest terpisah yang dibuat.
 
 ### C10. Menulis tiga output
 
