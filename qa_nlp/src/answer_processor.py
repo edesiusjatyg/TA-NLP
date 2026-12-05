@@ -4,7 +4,7 @@ GATED_MESSAGES = {
 }
 
 
-def process_answer(candidates, threshold=0.50, min_coverage=0.50, answer_type=None):
+def process_answer(candidates, threshold=0.50, min_coverage=0.30, answer_type=None):
     """
     Memilih jawaban terbaik atau menolak.
     Penolakan memakai dua syarat: cakupan istilah pertanyaan (coverage) dan skor

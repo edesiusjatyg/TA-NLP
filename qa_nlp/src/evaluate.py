@@ -92,7 +92,7 @@ def evaluate(
     use_pos=True,
     use_type=True,
     threshold=0.50,
-    min_coverage=0.50,
+    min_coverage=0.30,
 ):
     rows = load_questions(qa_path, split=split)
 
@@ -234,7 +234,7 @@ def parse_args(argv=None):
     parser.add_argument("--no-pos", action="store_true")
     parser.add_argument("--no-type", action="store_true")
     parser.add_argument("--threshold", type=float, default=0.50)
-    parser.add_argument("--min-coverage", type=float, default=0.50)
+    parser.add_argument("--min-coverage", type=float, default=0.30)
     return parser.parse_args(argv)
 
 
