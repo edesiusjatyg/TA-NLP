@@ -11,6 +11,7 @@ ENV/
 
 # Jupyter
 .ipynb_checkpoints/
+qa_rag_llm/models/
 
 # Build artifacts
 # build/

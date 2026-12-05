@@ -1,0 +1,248 @@
+{
+  "evaluation": "QA NLP actual pipeline evaluation",
+  "model": "QuestionAnsweringSystem (local deterministic NLP pipeline; no LLM model invoked)",
+  "dataset_path": "/home/fast9/Secondary/CS5/nlp/ta-nlp/evaluation/qa_pairs.jsonl",
+  "corpus_path": "/home/fast9/Secondary/CS5/nlp/ta-nlp/corpus/output/classic_passages.jsonl",
+  "outputs": [
+    "/home/fast9/Secondary/CS5/nlp/ta-nlp/evaluation/qa_nlp_predictions.jsonl",
+    "/home/fast9/Secondary/CS5/nlp/ta-nlp/evaluation/qa_nlp_results.csv",
+    "/home/fast9/Secondary/CS5/nlp/ta-nlp/evaluation/qa_nlp_summary.json"
+  ],
+  "configuration": {
+    "allow_pending": true,
+    "use_pos": true,
+    "use_type": true,
+    "threshold": 0.5,
+    "min_coverage": 0.3,
+    "top_k": null,
+    "top_k_default_behavior": "QuestionAnsweringSystem.ask uses top_k or len(self.passages): all matching corpus passages are used for answer candidate extraction; retrieval metrics are calculated from the first four ranked passages.",
+    "answer_candidate_top_n_from_pipeline": 8,
+    "corpus_passages_loaded": 455,
+    "corpus_skipped": {
+      "empty": 0,
+      "unreviewed": 0,
+      "quality_flag": 0
+    }
+  },
+  "dataset_validation": {
+    "rows": 25,
+    "saved_id_question_order_matches_input": true,
+    "answerable_count": 20,
+    "unanswerable_count": 5
+  },
+  "metrics": {
+    "answer_metrics_denominator": 20,
+    "retrieval_metrics_denominator": 20,
+    "answer_metrics_available_count": 20,
+    "retrieval_metrics_available_count": 20,
+    "unanswerable_metrics_are_blank": true,
+    "exact_match": 0.5,
+    "token_f1_macro": 0.6419341497874107,
+    "page_recall_at_4": 1.0,
+    "retrieval_mrr_at_4": 0.8666666666666666,
+    "metric_definitions": {
+      "answer_normalization": "NFKC, remove [S1]/(S1) citations case-insensitively, casefold, regex word tokens via \\w+, multiset overlap F1, best reference; matches RAG notebook scoring.",
+      "exact_match": "Exact equality after shared token normalization on the returned prediction string.",
+      "page_recall_at_4": "For each answerable question, |set(gold PDF pages) intersect set(first-four retrieved PDF pages)| / |set(gold PDF pages)|; macro averaged over 20 answerable rows.",
+      "retrieval_mrr_at_4": "Reciprocal of the first relevant passage rank among the first four; a passage is relevant when its PDF page is a gold page. Passage ranks are retained even when pages repeat; macro averaged over 20 answerable rows. This is retrieval MRR, not answer-candidate MRR.",
+      "unanswerable": "EM, token F1, page recall@4, and retrieval MRR@4 are null; rejection correctness is reported separately."
+    }
+  },
+  "unanswerable_behavior": {
+    "count": 5,
+    "correctly_rejected_count": 3,
+    "false_rejection_count_on_answerable": 3,
+    "rows": [
+      {
+        "id": "test-20",
+        "prediction": "Maaf, topik pertanyaan tidak ditemukan secara memadai dalam korpus.",
+        "found": false,
+        "correctly_rejected": true,
+        "rejection_reason": "low_coverage",
+        "confidence": 0.4009,
+        "retrieved_first4_pages": [
+          17,
+          37,
+          18,
+          18
+        ],
+        "failure": null
+      },
+      {
+        "id": "test-22",
+        "prediction": "Maaf, topik pertanyaan tidak ditemukan secara memadai dalam korpus.",
+        "found": false,
+        "correctly_rejected": true,
+        "rejection_reason": "low_coverage",
+        "confidence": 0.5618,
+        "retrieved_first4_pages": [
+          67,
+          67,
+          83,
+          67
+        ],
+        "failure": null
+      },
+      {
+        "id": "test-23",
+        "prediction": "Membuat persiapan untuk hidup mandiri selama sekurangnya tiga hari, misalnya persiapan tas siaga bencana, penyediaan makanan dan air minum.",
+        "found": true,
+        "correctly_rejected": false,
+        "rejection_reason": null,
+        "confidence": 0.5439,
+        "retrieved_first4_pages": [
+          67,
+          67,
+          36,
+          50
+        ],
+        "failure": null
+      },
+      {
+        "id": "test-24",
+        "prediction": "Maaf, topik pertanyaan tidak ditemukan secara memadai dalam korpus.",
+        "found": false,
+        "correctly_rejected": true,
+        "rejection_reason": "low_coverage",
+        "confidence": 0.3623,
+        "retrieved_first4_pages": [
+          38,
+          24,
+          26,
+          22
+        ],
+        "failure": null
+      },
+      {
+        "id": "test-25",
+        "prediction": "Persiapkan alat- alat kebutuhan hewan anda pada satu tas darurat.",
+        "found": true,
+        "correctly_rejected": false,
+        "rejection_reason": null,
+        "confidence": 0.6914,
+        "retrieved_first4_pages": [
+          76,
+          76,
+          76,
+          76
+        ],
+        "failure": null
+      }
+    ]
+  },
+  "failures": {
+    "count": 0,
+    "rows": []
+  },
+  "timing_seconds": {
+    "pipeline_initialization": 31.06141114500133,
+    "per_question": [
+      {
+        "id": "test-01",
+        "seconds": 0.008700197000507615
+      },
+      {
+        "id": "test-02",
+        "seconds": 0.016338261999408132
+      },
+      {
+        "id": "test-03",
+        "seconds": 0.003959738000048674
+      },
+      {
+        "id": "test-04",
+        "seconds": 0.003252470000006724
+      },
+      {
+        "id": "test-05",
+        "seconds": 0.0022414629984268686
+      },
+      {
+        "id": "test-06",
+        "seconds": 0.002233839000837179
+      },
+      {
+        "id": "test-07",
+        "seconds": 0.018356927999775507
+      },
+      {
+        "id": "test-08",
+        "seconds": 0.05288140799893881
+      },
+      {
+        "id": "test-09",
+        "seconds": 0.003948227000364568
+      },
+      {
+        "id": "test-10",
+        "seconds": 0.006856758000139962
+      },
+      {
+        "id": "test-11",
+        "seconds": 0.00275807099933445
+      },
+      {
+        "id": "test-12",
+        "seconds": 0.0043981239996355725
+      },
+      {
+        "id": "test-13",
+        "seconds": 0.0019825790004688315
+      },
+      {
+        "id": "test-14",
+        "seconds": 0.0017790499987313524
+      },
+      {
+        "id": "test-15",
+        "seconds": 0.004542763999779709
+      },
+      {
+        "id": "test-16",
+        "seconds": 0.0023494869983551325
+      },
+      {
+        "id": "test-17",
+        "seconds": 0.005806319999464904
+      },
+      {
+        "id": "test-18",
+        "seconds": 0.0033465500000602333
+      },
+      {
+        "id": "test-19",
+        "seconds": 0.0028822990007029148
+      },
+      {
+        "id": "test-20",
+        "seconds": 0.0049251910004386446
+      },
+      {
+        "id": "test-21",
+        "seconds": 0.0032918819997576065
+      },
+      {
+        "id": "test-22",
+        "seconds": 0.008697571000084281
+      },
+      {
+        "id": "test-23",
+        "seconds": 0.004477749998841318
+      },
+      {
+        "id": "test-24",
+        "seconds": 0.003976044999944861
+      },
+      {
+        "id": "test-25",
+        "seconds": 0.0030879930000082823
+      }
+    ],
+    "total_ask_time": 0.17707096599406213,
+    "mean_ask_time": 0.007082838639762485,
+    "max_ask_time": 0.05288140799893881
+  },
+  "semantic_correctness_review": "Not assessed; no manual semantic correctness judgment is included. EM/F1 are lexical metrics only. Confidence is recorded as pipeline output and is not interpreted as a correctness probability.",
+  "source_revision": "f244d84f83f7f91dac8213b4208279208e2b87b5",
+  "initialization_note": "NLTK stopword download failed in this environment; pipeline used its built-in fallback stopword list, as in the previous evaluation."
+}
