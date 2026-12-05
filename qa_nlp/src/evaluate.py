@@ -231,7 +231,7 @@ def parse_args(argv=None):
     parser.add_argument("--no-pos", action="store_true")
     parser.add_argument("--no-type", action="store_true")
     parser.add_argument("--threshold", type=float, default=0.50)
-    parser.add_argument("--min-coverage", type=float, default=0.30)
+    parser.add_argument("--min-coverage", type=float, default=0.35)
     return parser.parse_args(argv)
 
 
