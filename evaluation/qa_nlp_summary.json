@@ -13,7 +13,7 @@
     "use_pos": true,
     "use_type": true,
     "threshold": 0.5,
-    "min_coverage": 0.3,
+    "min_coverage": 0.35,
     "top_k": null,
     "top_k_default_behavior": "QuestionAnsweringSystem.ask uses top_k or len(self.passages): all matching corpus passages are used for answer candidate extraction; retrieval metrics are calculated from the first four ranked passages.",
     "answer_candidate_top_n_from_pipeline": 8,
@@ -37,7 +37,7 @@
     "retrieval_metrics_available_count": 20,
     "unanswerable_metrics_are_blank": true,
     "exact_match": 0.5,
-    "token_f1_macro": 0.6419341497874107,
+    "token_f1_macro": 0.6133627212159821,
     "page_recall_at_4": 1.0,
     "retrieval_mrr_at_4": 0.8666666666666666,
     "metric_definitions": {
@@ -50,8 +50,8 @@
   },
   "unanswerable_behavior": {
     "count": 5,
-    "correctly_rejected_count": 3,
-    "false_rejection_count_on_answerable": 3,
+    "correctly_rejected_count": 4,
+    "false_rejection_count_on_answerable": 4,
     "rows": [
       {
         "id": "test-20",
@@ -85,10 +85,10 @@
       },
       {
         "id": "test-23",
-        "prediction": "Membuat persiapan untuk hidup mandiri selama sekurangnya tiga hari, misalnya persiapan tas siaga bencana, penyediaan makanan dan air minum.",
-        "found": true,
-        "correctly_rejected": false,
-        "rejection_reason": null,
+        "prediction": "Maaf, topik pertanyaan tidak ditemukan secara memadai dalam korpus.",
+        "found": false,
+        "correctly_rejected": true,
+        "rejection_reason": "low_coverage",
         "confidence": 0.5439,
         "retrieved_first4_pages": [
           67,
@@ -135,114 +135,112 @@
     "rows": []
   },
   "timing_seconds": {
-    "pipeline_initialization": 31.06141114500133,
+    "pipeline_initialization": 30.104466201999458,
     "per_question": [
       {
         "id": "test-01",
-        "seconds": 0.008700197000507615
+        "seconds": 0.007595261000460596
       },
       {
         "id": "test-02",
-        "seconds": 0.016338261999408132
+        "seconds": 0.016574748000493855
       },
       {
         "id": "test-03",
-        "seconds": 0.003959738000048674
+        "seconds": 0.004266996998921968
       },
       {
         "id": "test-04",
-        "seconds": 0.003252470000006724
+        "seconds": 0.003466824999122764
       },
       {
         "id": "test-05",
-        "seconds": 0.0022414629984268686
+        "seconds": 0.0023881950000941288
       },
       {
         "id": "test-06",
-        "seconds": 0.002233839000837179
+        "seconds": 0.0022966100004850887
       },
       {
         "id": "test-07",
-        "seconds": 0.018356927999775507
+        "seconds": 0.018565528000181075
       },
       {
         "id": "test-08",
-        "seconds": 0.05288140799893881
+        "seconds": 0.05301191800026572
       },
       {
         "id": "test-09",
-        "seconds": 0.003948227000364568
+        "seconds": 0.004206630999760819
       },
       {
         "id": "test-10",
-        "seconds": 0.006856758000139962
+        "seconds": 0.006949622998945415
       },
       {
         "id": "test-11",
-        "seconds": 0.00275807099933445
+        "seconds": 0.0028233270004420774
       },
       {
         "id": "test-12",
-        "seconds": 0.0043981239996355725
+        "seconds": 0.004705774999820278
       },
       {
         "id": "test-13",
-        "seconds": 0.0019825790004688315
+        "seconds": 0.0021381209990067873
       },
       {
         "id": "test-14",
-        "seconds": 0.0017790499987313524
+        "seconds": 0.0018886449997808086
       },
       {
         "id": "test-15",
-        "seconds": 0.004542763999779709
+        "seconds": 0.004588768000758137
       },
       {
         "id": "test-16",
-        "seconds": 0.0023494869983551325
+        "seconds": 0.0025347099999635248
       },
       {
         "id": "test-17",
-        "seconds": 0.005806319999464904
+        "seconds": 0.0060698110009980155
       },
       {
         "id": "test-18",
-        "seconds": 0.0033465500000602333
+        "seconds": 0.0033679269999993267
       },
       {
         "id": "test-19",
-        "seconds": 0.0028822990007029148
+        "seconds": 0.002933958001449355
       },
       {
         "id": "test-20",
-        "seconds": 0.0049251910004386446
+        "seconds": 0.005297038998833159
       },
       {
         "id": "test-21",
-        "seconds": 0.0032918819997576065
+        "seconds": 0.0035017760001210263
       },
       {
         "id": "test-22",
-        "seconds": 0.008697571000084281
+        "seconds": 0.00924722900163033
       },
       {
         "id": "test-23",
-        "seconds": 0.004477749998841318
+        "seconds": 0.004808828000022913
       },
       {
         "id": "test-24",
-        "seconds": 0.003976044999944861
+        "seconds": 0.004035219999423134
       },
       {
         "id": "test-25",
-        "seconds": 0.0030879930000082823
+        "seconds": 0.0031388949992106063
       }
     ],
-    "total_ask_time": 0.17707096599406213,
-    "mean_ask_time": 0.007082838639762485,
-    "max_ask_time": 0.05288140799893881
+    "total_ask_time": 0.1804023650001909,
+    "mean_ask_time": 0.007216094600007637,
+    "max_ask_time": 0.05301191800026572
   },
-  "semantic_correctness_review": "Not assessed; no manual semantic correctness judgment is included. EM/F1 are lexical metrics only. Confidence is recorded as pipeline output and is not interpreted as a correctness probability.",
-  "source_revision": "f244d84f83f7f91dac8213b4208279208e2b87b5",
-  "initialization_note": "NLTK stopword download failed in this environment; pipeline used its built-in fallback stopword list, as in the previous evaluation."
+  "semantic_correctness_review": "Not assessed; no manual semantic correctness judgment is included. EM/F1 are lexical metrics only. Confidence is recorded as pipeline output and is not interpreted as a correctness probability."
 }

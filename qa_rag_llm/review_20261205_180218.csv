@@ -1,0 +1,91 @@
+id,question,question_type,answer_type,gold_answers,prediction,gold_pages,retrieved_pages,retrieved_page_ranking,context_pages,exact_match,token_f1,page_recall,retrieval_reciprocal_rank,error,correctness,notes
+test-01,Apa yang harus dilakukan jika gempa bumi terjadi saat sedang memasak?,PROCEDURE,DESCRIPTION,"[""Matikan kompor serta cabut dan matikan semua peralatan yang menggunakan listrik untuk mencegah kebakaran."", ""Jika sedang memasak, segera matikan kompor serta mencabut dan mematikan semua peralatan yang menggunakan listrik untuk mencegah terjadinya kebakaran.""]","Jika gempa bumi terjadi saat sedang memasak, harus segera matikan kompor serta mencabut dan mematikan semua peralatan yang menggunakan listrik untuk mencegah terjadinya kebakaran.  
+
+**(S1)**",[18],"[16, 17, 18, 19]","[18, 17, 19, 16]","[16, 17, 18, 19]",0,0.8837209302325582,1.0,1.0,,correct,Tindakan mematikan kompor dan peralatan listrik disebut dengan benar.
+test-02,Apa yang perlu dilakukan pengemudi mobil saat terjadi gempa bumi besar?,PROCEDURE,DESCRIPTION,"[""Jauhi persimpangan, pinggirkan mobil di kiri bahu jalan dan berhenti. Ikuti instruksi petugas berwenang."", ""Jauhi persimpangan, pinggirkan mobil Anda di kiri bahu jalan dan berhentilah.""]","Saat terjadi gempa bumi besar, pengemudi mobil perlu:
+
+1. Jauhi persimpangan, pinggirkan mobil di kiri bahu jalan, dan berhentilah.  
+   (S1)
+
+2. Tetap berada di dalam mobil, tetapi berhentilah—hindari berhenti di bawah atau di atas jembatan atau rambu-rambu lalu lintas.  
+   (S3)
+
+3. Perhatikan instruksi dari petugas berwenang melalui lingkungan sekitar atau alat komunikasi seperti radio atau gawai.  
+   (S1)
+
+**Langkah yang relevan sesuai urutan dalam konteks:**
+- Jauhi persimpangan.
+- Pinggirkan mobil di kiri bahu jalan dan berhentikan mobil.
+- Tetap berada di dalam mobil, hindari berhenti di bawah atau di atas jembatan/rambu.
+- Ikuti instruksi petugas berwenang melalui komunikasi atau lingkungan sekitar.
+
+**(S1)**, **(S3)**",[19],"[17, 19, 31]","[19, 17, 19, 31]","[17, 19, 31]",0,0.25225225225225223,1.0,1.0,,correct,"Instruksi utama benar: menjauhi persimpangan, menepi dan berhenti, tetap di mobil, serta mengikuti petugas."
+test-03,Apa yang terjadi pada kecepatan dan ketinggian gelombang tsunami ketika mencapai pantai yang dangkal?,GENERAL,DESCRIPTION,"[""Kecepatan gelombang menurun, sedangkan ketinggiannya meningkat puluhan meter."", ""Saat mencapai pantai yang dangkal, teluk, atau muara sungai, kecepatan gelombang tsunami akan menurun, namun ketinggian gelombang akan meningkat puluhan meter dan bersifat merusak.""]","Ketika mencapai pantai yang dangkal, teluk, atau muara sungai, kecepatan gelombang tsunami akan menurun, namun ketinggian gelombang akan meningkat puluhan meter (S1).",[20],"[19, 20, 22, 24]","[20, 22, 24, 19]","[19, 20, 22, 24]",0,0.8888888888888888,1.0,1.0,,correct,Kecepatan tsunami turun dan ketinggian gelombang meningkat.
+test-04,Apa yang harus dilakukan jika kendaraan terjebak kemacetan saat evakuasi tsunami?,PROCEDURE,DESCRIPTION,"[""Kunci dan tinggalkan kendaraan, lalu lanjutkan evakuasi dengan berjalan kaki."", ""Bagi Anda yang melakukan evakuasi menggunakan kendaraan dan terjadi kemacetan, segera kunci dan tinggalkan kendaraan serta melanjutkan evakuasi dengan berjalan kaki.""]","Jika kendaraan terjebak kemacetan saat evakuasi tsunami, langkah yang harus dilakukan adalah:
+
+1. Segera kunci kendaraan.  
+2. Tinggalkan kendaraan dan melanjutkan evakuasi dengan berjalan kaki.  
+
+**(Referensi: S1 | PDF 24 | buku 22)**",[24],"[22, 23, 24, 39]","[24, 22, 23, 39]","[22, 23, 24, 39]",0,0.5384615384615384,1.0,1.0,,correct,"Mengunci kendaraan, meninggalkannya, lalu melanjutkan evakuasi dengan berjalan kaki."
+test-05,Apa nama status aktivitas gunungapi pada level II?,IDENTIFICATION,ENTITY,"[""Waspada"", ""Status Waspada""]","Nama status aktivitas gunungapi pada level II adalah **Waspada**.
+
+Referensi: (S1)",[29],"[29, 30, 31]","[29, 29, 31, 30]","[29, 30, 31]",0,0.3333333333333333,1.0,1.0,,correct,Status aktivitas level II adalah Waspada.
+test-06,Perlengkapan apa yang perlu disiapkan untuk menghadapi debu vulkanik?,GENERAL,DESCRIPTION,"[""Masker dan kacamata pelindung."", ""Siapkan masker dan kacamata pelindung untuk mengatasi debu vulkanik.""]","Perlengkapan yang perlu disiapkan untuk menghadapi debu vulkanik meliputi:
+
+- Masker dan kacamata pelindung (S1)  
+- Makanan siap saji, lampu senter dan baterai cadangan, uang tunai, serta obat-obatan khusus (S1)  
+- Pemeliharaan atap dari timbunan debu vulkanik agar tidak merusak struktur bangunan (S2)  
+- Penyediaan air bersih dan perlindungan terhadap udara (S4)
+
+Referensi:  
+(S1), (S2), (S4)",[31],"[17, 31, 33, 68]","[31, 33, 17, 68]","[17, 31, 33, 68]",0,0.2545454545454545,1.0,1.0,,correct,Menyebut masker dan kacamata pelindung; tambahan perlengkapan masih sesuai konteks.
+test-07,Berapa lama keluarga perlu mempersiapkan kebutuhan hidup mandiri sebelum menghadapi banjir?,DURATION,NUMERIC,"[""Sekurangnya tiga hari."", ""Minimal 3 hari."", ""Membuat persiapan untuk hidup mandiri selama sekurangnya tiga hari, misalnya persiapan tas siaga bencana, penyediaan makanan dan air minum.""]","Keluarga perlu mempersiapkan kebutuhan hidup mandiri selama **setidaknya tiga hari** sebelum menghadapi banjir.
+
+Referensi:  
+[S1 | PDF 36 | buku 34] ""Membuat persiapan untuk hidup mandiri selama sekurang-kurangnya tiga hari, misalnya persiapan tas siaga bencana, penyediaan makanan dan air minum.""  
+
+Durasinya: **3 hari**.",[36],"[36, 37, 67, 68]","[36, 67, 37, 68]","[36, 37, 67, 68]",0,0.5901639344262295,1.0,1.0,,correct,Menyebut setidaknya tiga hari.
+test-08,Mengapa air banjir perlu dihindari meskipun banjir mulai surut?,CAUSE,DESCRIPTION,"[""Karena air banjir dapat terkontaminasi zat berbahaya dan menimbulkan ancaman kesetrum."", ""Hindari air banjir karena kemungkinan kontaminasi zat-zat berbahaya dan ancaman kesetrum.""]","Air banjir perlu dihindari meskipun mulai surut karena kemungkinan jalan yang terkena banjir masih bisa keropos dan ambles, sehingga berisiko menyebabkan kecelakaan saat berjalan (S2). Selain itu, area yang baru saja surut masih berpotensi mengandung material berbahaya atau terkena erosi, yang dapat mengancam keselamatan fisik.  
+
+**Referensi:** (S2)",[40],"[34, 39, 40, 41]","[34, 40, 39, 41]","[34, 39, 40, 41]",0,0.21428571428571427,1.0,0.5,,incorrect,"Alasan yang diberikan membahas jalan yang keropos dan ambles, bukan kontaminasi air atau risiko kesetrum."
+test-09,Mengapa saluran drainase di daerah rawan tanah longsor perlu dijaga agar tidak tersumbat?,CAUSE,DESCRIPTION,"[""Agar air dapat dialirkan menjauhi lereng dan tidak meresap ke dalam tanah atau lereng.""]","Saluran drainase di daerah rawan tanah longsor perlu dijaga agar tidak tersumbat karena fungsi drainase adalah menjauhkan air dari lereng, menghindari air meresap ke dalam lereng, atau menguras air ke luar lereng (S1). Jika saluran drainase tersumbat, air tidak dapat mengalir dengan baik, sehingga air akan meresap ke dalam tanah, meningkatkan risiko tanah longsor karena peningkatan kelembapan tanah dan ketidakstabilan struktur tanah (S1). Selain itu, peningkatan kelembapan tanah akibat peresapan air dapat mempercepat proses longsor, terutama pada lereng curam atau daerah dengan tanah yang kurang padat (S3). Oleh karena itu, menjaga saluran drainase agar tidak tersumbat sangat penting untuk mencegah terjadinya bencana tanah longsor. 
+
+**Referensi:**  
+(S1)",[43],"[42, 43, 45, 46]","[43, 45, 42, 46]","[42, 43, 45, 46]",0,0.20689655172413793,1.0,1.0,,correct,Menjelaskan drainase mengalirkan air menjauhi lereng agar air tidak meresap dan memicu longsor.
+test-10,Apa yang harus dilakukan ketika terdengar suara gemuruh atau terlihat arah datangnya longsoran?,PROCEDURE,DESCRIPTION,"[""Segera evakuasi menjauhi suara gemuruh atau arah datangnya longsoran."", ""Segera evakuasi untuk menjauhi suara gemuruh atau arah datangnya longsoran.""]","Ketika terdengar suara gemuruh atau terlihat arah datangnya longsoran, harus segera evakuasi untuk menjauhi suara gemuruh atau arah datangnya longsoran. (S1)",[46],"[42, 45, 46]","[46, 45, 42, 46]","[42, 45, 46]",0,0.6666666666666666,1.0,1.0,,correct,Menyarankan segera evakuasi menjauhi suara atau arah longsoran.
+test-11,Apa tanda-tanda cuaca yang perlu diperhatikan sebelum terjadi angin puting beliung?,GENERAL,DESCRIPTION,"[""Udara terasa panas, kemudian muncul awan gelap yang berlangsung hingga sore hari."", ""Memperhatikan tanda-tanda terjadinya angin puting beliung, seperti udara terasa panas, kemudian muncul awan gelap yang berlangsung hingga sore hari.""]","Tanda-tanda cuaca yang perlu diperhatikan sebelum terjadi angin puting beliung adalah udara terasa panas, kemudian muncul awan gelap yang berlangsung hingga sore hari. (S1)",[48],"[47, 48, 49, 50]","[48, 49, 47, 50]","[47, 48, 49, 50]",0,0.7727272727272727,1.0,1.0,,correct,Menyebut udara panas dan awan gelap hingga sore hari.
+test-12,Kerusakan apa yang perlu segera dilaporkan setelah terjadi angin puting beliung?,GENERAL,DESCRIPTION,"[""Kerusakan yang berhubungan dengan listrik, gas, dan kerusakan lainnya."", ""Laporkan segera kepada yang berwenang jika ada kerusakan yang berhubungan dengan listrik, gas, dan kerusakan lainnya.""]","Kerusakan yang perlu segera dilaporkan setelah terjadi angin puting beliung adalah kerusakan yang berhubungan dengan listrik, gas, dan kerusakan lainnya.  
+
+**(S2)**",[50],"[47, 48, 49, 50]","[47, 50, 48, 49]","[47, 48, 49, 50]",0,0.6206896551724138,1.0,0.5,,correct,"Menyebut kerusakan yang berhubungan dengan listrik, gas, dan kerusakan lainnya."
+test-13,Apa manfaat penggunaan mulsa dalam menghadapi kekeringan di bidang pertanian?,GENERAL,DESCRIPTION,"[""Menjaga kelembaban tanah serta menekan pertumbuhan gulma dan penyakit agar tanaman tumbuh dengan baik."", ""Dalam konteks pertanian, memanfaatkan mulsa. Mulsa adalah material penutup tanaman budidaya untuk menjaga kelembaban tanah serta menekan pertumbuhan gulma dan penyakit sehingga tanaman dapat tumbuh dengan baik.""]","Manfaat penggunaan mulsa dalam menghadapi kekeringan di bidang pertanian adalah menjaga kelembaban tanah serta menekan pertumbuhan gulma dan penyakit, sehingga tanaman dapat tumbuh dengan baik (S1). Dengan menjaga kelembaban tanah, mulsa membantu mempertahankan air tanah yang diperlukan oleh tanaman saat terjadi kekeringan.",[52],"[43, 45, 51, 52]","[52, 51, 43, 45]","[43, 45, 51, 52]",0,0.6176470588235294,1.0,1.0,,correct,Menyebut manfaat menjaga kelembapan tanah serta menekan gulma dan penyakit.
+test-14,Apa manfaat membuat waduk atau embung sebelum musim kemarau?,GENERAL,DESCRIPTION,"[""Menampung air hujan untuk digunakan saat musim kemarau."", ""Secara kolektif membuat waduk atau embung untuk menampung air hujan dan dipergunakan saat musim kemarau.""]","Manfaat membuat waduk atau embung sebelum musim kemarau adalah untuk menampung air hujan yang terjadi di musim hujan, sehingga air tersebut dapat digunakan saat musim kemarau ketika curah hujan rendah (S1, S3).",[52],"[49, 52, 54, 74]","[52, 74, 54, 49]","[49, 52, 54, 74]",0,0.46808510638297873,1.0,1.0,,correct,Waduk atau embung menampung air hujan untuk digunakan saat musim kemarau.
+test-15,Apa yang perlu dilakukan untuk menjaga udara di dalam rumah ketika terjadi asap kebakaran hutan?,PROCEDURE,DESCRIPTION,"[""Tinggal di dalam rumah, tutup akses masuk udara berasap, dan jaga udara ruangan sebersih mungkin."", ""Tinggal di dalam rumah. Tutup segala akses udara berasap yang bisa masuk ke dalam rumah dan jaga udara dalam ruangan sebersih mungkin.""]","Untuk menjaga udara di dalam rumah ketika terjadi asap kebakaran hutan, langkah-langkah yang perlu dilakukan adalah:
+
+1. Tinggal di dalam rumah dan tutup segala akses udara berasap yang bisa masuk ke dalam rumah (S1).  
+2. Jaga udara dalam ruangan sebersih mungkin (S1).  
+3. Nyalakan Air Conditioner (AC) atau filtrasi udara (S1).  
+4. Jika tidak memiliki AC dan ruangan terasa pengap, carilah perlindungan di pusat (S1).  
+5. Lindungi lubang pernafasan dengan masker atau kain saat beraktivitas di luar ruangan, dan gunakan masker N95 untuk perlindungan lebih baik (S1).  
+6. Cuci tangan dan wajah setelah beraktivitas di luar ruangan (S1).
+
+Referensi:  
+(S1)",[58],"[56, 57, 58]","[58, 57, 56, 57]","[56, 57, 58]",0,0.3793103448275862,1.0,1.0,,correct,"Menyebut tinggal di rumah, menutup akses udara berasap, dan menjaga kebersihan udara; tambahan sesuai konteks."
+test-16,Mengapa aktivitas pembakaran perlu dihindari saat cuaca berangin?,CAUSE,DESCRIPTION,"[""Karena angin kencang membuat api semakin besar dan kebakaran hutan semakin meluas."", ""Hindari membakar ketika cuaca berangin. Angin kencang menjadi faktor utama kebakaran hutan semakin meluas. Api akan semakin kencang dan besar dan tentu ini sangat berbahaya.""]","Aktivitas pembakaran perlu dihindari saat cuaca berangin karena angin kencang menjadi faktor utama yang mempercepat penyebaran api dan memperbesar kebakaran hutan. Angin kencang membuat api menjadi lebih kencang dan luas, sehingga meningkatkan risiko bahaya bagi manusia dan lingkungan (S1).",[57],"[34, 39, 57, 58]","[57, 58, 39, 34]","[34, 39, 57, 58]",0,0.4126984126984127,1.0,1.0,,correct,Menjelaskan angin kencang mempercepat penyebaran api dan memperluas kebakaran.
+test-17,Apa saja empat warna zonasi risiko COVID-19 yang disebutkan dalam buku BNPB?,LIST,DESCRIPTION,"[""Hijau, kuning, oranye, dan merah."", ""Hijau, kuning, oranye dan merah.""]","Empat warna zonasi risiko COVID-19 yang disebutkan dalam buku BNPB adalah: hijau, kuning, oranye, dan merah.
+
+**Referensi:**  
+(S1)",[60],"[59, 60, 62]","[60, 59, 62, 62]","[59, 60, 62]",0,0.43478260869565216,1.0,1.0,,correct,Keempat warna zonasi disebut dengan benar.
+test-18,Untuk berapa hari kebutuhan pakaian dalam tas siaga bencana perlu disiapkan?,DURATION,NUMERIC,"[""3 hari."", ""Tiga hari.""]","Kebutuhan pakaian dalam tas siaga bencana perlu disiapkan untuk **3 hari**.
+
+**Referensi:** [S1 | PDF 67 | buku 65] Pakaian Untuk 3 Hari seperti: pakaian dalam, celana panjang, jaket, selimut, handuk, jas hujan, dsb.",[67],[67],"[67, 67, 67, 67]",[67],0,0.11764705882352941,1.0,1.0,,correct,Menyebut kebutuhan pakaian disiapkan untuk tiga hari.
+test-19,Apa tujuan menyiapkan tas siaga bencana sebelum bantuan datang?,GENERAL,DESCRIPTION,"[""Untuk bertahan hidup saat bantuan belum datang dan memudahkan evakuasi menuju tempat aman."", ""Tujuan TSB sebagai persiapan untuk bertahan hidup saat bantuan belum datang dan memudahkan kita saat evakuasi menuju tempat aman.""]","Tujuan menyiapkan Tas Siaga Bencana (TSB) sebelum bantuan datang adalah untuk berjaga-jaga apabila terjadi bencana atau kondisi darurat lain, serta memudahkan anggota keluarga saat evakuasi menuju tempat aman saat bantuan belum datang. (S1)",[67],[67],"[67, 67, 67, 67]",[67],0,0.5,1.0,1.0,,correct,Menyebut persiapan sebelum bantuan datang dan kemudahan evakuasi.
+test-20,Berapa biaya pembangunan rumah tahan gempa dengan luas 100 meter persegi?,QUANTITY,NUMERIC,[],"Informasi biaya pembangunan rumah tahan gempa dengan luas 100 meter persegi tidak ditemukan dalam konteks yang diberikan.
+
+Jawaban: **Informasi tidak ditemukan.**",[],"[17, 18, 23, 43]","[17, 18, 43, 23]","[17, 18, 23, 43]",,,,,,correct,Biaya tidak ditemukan dalam korpus dan model menyatakan informasi tidak ditemukan.
+test-21,Siapa lembaga yang bertanggung jawab atas penyelenggaraan penanggulangan bencana di tingkat nasional?,PERSON_OR_ORG,HUMAN,"[""BNPB (Badan Nasional Penanggulangan Bencana)."", ""Badan Nasional Penanggulangan Bencana (BNPB) menjadi penanggung jawab penyelenggaraan penanggulangan bencana di tingkat nasional dengan didukung kementerian/Lembaga terkait, seperti Kementerian Pekerjaan Umum dan Perumahan Rakyat, Kementerian Kesehatan, Kementerian Sosial, Kementerian Dalam Negeri, TNI, Polri, Badan Pencarian dan Pertolongan (Basarnas), Badan Meteorologi, Klimatologi dan Geofisika (BMKG), Pusat Vulkanologi dan Mitigasi Bencana Geologi (PVMBG), dan kementerian/lembaga terkait lain.""]",Lembaga yang bertanggung jawab atas penyelenggaraan penanggulangan bencana di tingkat nasional adalah **Badan Nasional Penanggulangan Bencana (BNPB)** (S1).,[13],"[13, 14, 92]","[13, 14, 14, 92]","[13, 14, 92]",0,0.45454545454545453,1.0,1.0,,correct,Mengidentifikasi BNPB sebagai penanggung jawab tingkat nasional.
+test-22,Berapa biaya rata-rata untuk membeli seluruh isi tas siaga bencana yang dianjurkan dalam buku?,QUANTITY,NUMERIC,[],Informasi tidak ditemukan.,[],[67],"[67, 67, 67, 67]",[67],,,,,,correct,Biaya tidak tersedia dalam korpus dan model menolak menjawab.
+test-23,Berapa dosis obat yang harus dibawa untuk setiap anggota keluarga dalam tas siaga bencana?,QUANTITY,NUMERIC,[],Informasi tidak ditemukan.,[],[67],"[67, 67, 67, 67]",[67],,,,,,correct,Dosis obat tidak tersedia dalam korpus dan model menolak menjawab.
+test-24,Berapa menit waktu tempuh dari rumah ke tempat evakuasi tsunami terdekat?,DURATION,NUMERIC,[],"Informasi waktu tempuh dari rumah ke tempat evakuasi tsunami terdekat **tidak ditemukan** dalam konteks yang diberikan. Semua pernyataan dalam konteks membahas tindakan evakuasi, kondisi aman, atau langkah-langkah keselamatan, namun tidak menyebutkan durasi waktu tempuh dalam menit.
+
+Jawaban: **Informasi tidak ditemukan.**",[],"[18, 19, 23, 24]","[24, 19, 23, 18]","[18, 19, 23, 24]",,,,,,correct,Waktu tempuh tidak tersedia dalam korpus dan model menolak menjawab.
+test-25,Berapa jumlah relawan yang diperlukan untuk mengevakuasi hewan peliharaan dari satu rumah?,QUANTITY,NUMERIC,[],Informasi tidak ditemukan.,[],"[67, 76]","[76, 76, 76, 67]","[67, 76]",,,,,,correct,Jumlah relawan tidak tersedia dalam korpus dan model menolak menjawab.
