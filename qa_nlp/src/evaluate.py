@@ -88,7 +88,6 @@ def evaluate(
     split=DEFAULT_SPLIT,
     top_k=DEFAULT_TOP_K,
     output_path=None,
-    allow_pending=True,
     use_pos=True,
     use_type=True,
     threshold=0.50,
@@ -105,7 +104,6 @@ def evaluate(
     if system is None:
         system = QuestionAnsweringSystem(
             corpus_path,
-            allow_pending=allow_pending,
             use_pos=use_pos,
             use_type=use_type,
             threshold=threshold,
@@ -230,7 +228,6 @@ def parse_args(argv=None):
     parser.add_argument("--split", default=DEFAULT_SPLIT)
     parser.add_argument("--top-k", type=int, default=DEFAULT_TOP_K)
     parser.add_argument("--output", type=Path, default=None)
-    parser.add_argument("--approved-only", action="store_true")
     parser.add_argument("--no-pos", action="store_true")
     parser.add_argument("--no-type", action="store_true")
     parser.add_argument("--threshold", type=float, default=0.50)
@@ -246,7 +243,6 @@ def main(argv=None):
         split=args.split,
         top_k=args.top_k,
         output_path=args.output,
-        allow_pending=not args.approved_only,
         use_pos=not args.no_pos,
         use_type=not args.no_type,
         threshold=args.threshold,
