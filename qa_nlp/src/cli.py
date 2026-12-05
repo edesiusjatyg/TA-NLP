@@ -50,12 +50,9 @@ def main():
         print("Periksa kembali lokasi folder corpus/output.")
         return
 
-    allow_pending = "--approved-only" not in sys.argv[1:]
-
     try:
         system = QuestionAnsweringSystem(
-            corpus_path,
-            allow_pending=allow_pending
+            corpus_path
         )
     except Exception as exc:
         print(f"\nGagal memuat sistem: {exc}")
