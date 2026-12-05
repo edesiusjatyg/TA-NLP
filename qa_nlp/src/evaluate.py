@@ -92,7 +92,7 @@ def evaluate(
     use_pos=True,
     use_type=True,
     threshold=0.50,
-    min_coverage=0.30,
+    min_coverage=0.35,
 ):
     rows = load_questions(qa_path, split=split)
 

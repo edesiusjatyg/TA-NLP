@@ -14,7 +14,7 @@ class QuestionAnsweringSystem:
     """
 
     def __init__(self, corpus_path, allow_pending=True, use_pos=True, use_type=True,
-                 threshold=0.50, min_coverage=0.30):
+                 threshold=0.50, min_coverage=0.35):
         self.passages, self.skipped = prepare_passages(corpus_path, allow_pending)
         self.retriever = PassageRetriever(self.passages)
         self.use_pos, self.use_type = use_pos, use_type
