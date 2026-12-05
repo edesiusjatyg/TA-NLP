@@ -43,7 +43,6 @@ def prepare_passages(path, allow_pending=True):
         phase_tags = row.get("phase_tags") or ([row["phase"]] if row.get("phase") else [])
         material_tags = row.get("material_tags") or ([row["material"]] if row.get("material") else [])
 
-        # Flag sumber tetap dipertahankan dan ditampilkan; tidak dihapus diam-diam.
         prepared.append({
             "evidence_unit_id": row.get("evidence_unit_id") or row.get("id"),
             "clean_text": text,
