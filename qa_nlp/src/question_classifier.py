@@ -1,37 +1,47 @@
+"""
+Klasifikasi pertanyaan berbasis aturan (regex).
+
+Satu tabel pola menghasilkan `intent`; `answer_type` diturunkan dari intent
+lewat INTENT_TO_ANSWER_TYPE sehingga keduanya tidak bisa saling bertentangan.
+Urutan pola penting: pola yang lebih spesifik harus berada di atas.
+"""
 import re
 
 INTENT_PATTERNS = [
-    ("DEFINITION", [r"\bapa\s+(itu|yang dimaksud)\b", r"\bdefinisi\b", r"\bpengertian\b"]),
-    ("CAUSE", [r"\b(mengapa|kenapa|apa penyebab)\b", r"\bpenyebab\b"]),
-    ("PREVENTION", [r"\b(mencegah|pencegahan|menghindari)\b"]),
-    ("ACTION", [r"\b(apa yang harus dilakukan|bagaimana cara|langkah|tindakan)\b"]),
+    ("DEFINITION", [r"\bapa\s+(itu|yang dimaksud|arti)\b", r"\bdefinisi\b", r"\bpengertian\b",
+                    r"\bapa\s+maksud\b"]),
+    ("CAUSE", [r"\b(mengapa|kenapa)\b", r"\bpenyebab\b", r"\bapa\s+yang\s+menyebabkan\b"]),
+    ("PREVENTION", [r"\b(mencegah|pencegahan|menghindari|mitigasi)\b"]),
     ("IMPACT", [r"\b(dampak|akibat|pengaruh)\b"]),
-    ("LOCATION", [r"\b(di mana|dimana|ke mana)\b"]),
-    ("TIME", [r"\b(kapan|berapa lama)\b"]),
-    ("QUANTITY", [r"\b(berapa|jumlah|besar)\b"]),
-    ("PERSON_OR_ORG", [r"\b(siapa|lembaga apa|instansi apa)\b"]),
+    ("ACTION", [r"\bapa\s+yang\s+(harus|perlu|sebaiknya)\s+dilakukan\b",
+                r"\bbagaimana\b", r"\b(langkah|tindakan|cara)\b"]),
+    ("LOCATION", [r"\b(di\s*mana|ke\s*mana|dari\s*mana)\b"]),
+    ("PERSON_OR_ORG", [r"\b(siapa|lembaga apa|instansi apa|institusi apa)\b"]),
+    ("DURATION", [r"\bberapa\s+(lama|menit|jam|detik|hari)\b"]),
+    ("TIME", [r"\b(kapan)\b"]),
+    ("QUANTITY", [r"\b(berapa|jumlah|seberapa)\b"]),
 ]
 
-ANSWER_TYPE_PATTERNS = [
-    ("DEFINITION", [r"\bapa\s+(itu|yang dimaksud)\b", r"\bdefinisi\b", r"\bpengertian\b"]),
-    ("PERSON_OR_ORG", [r"\b(siapa|lembaga apa|instansi apa)\b"]),
-    ("TIME", [r"\b(kapan|berapa lama)\b"]),
-    ("LOCATION", [r"\b(di mana|dimana|ke mana)\b"]),
-    ("NUMBER", [r"\b(berapa|jumlah|berapa banyak)\b"]),
-    ("CAUSE", [r"\b(mengapa|kenapa|penyebab)\b"]),
-    ("PROCEDURE", [r"\b(bagaimana|apa yang harus dilakukan|langkah|cara)\b"]),
-]
+INTENT_TO_ANSWER_TYPE = {
+    "DEFINITION": "DEFINITION",
+    "CAUSE": "CAUSE",
+    "PREVENTION": "PROCEDURE",
+    "ACTION": "PROCEDURE",
+    "IMPACT": "IMPACT",
+    "LOCATION": "LOCATION",
+    "PERSON_OR_ORG": "PERSON_OR_ORG",
+    "DURATION": "DURATION",
+    "TIME": "TIME",
+    "QUANTITY": "NUMBER",
+    "GENERAL": "DESCRIPTION",
+}
+
 
 def classify_question(question):
-    q = question.lower().strip()
+    q = (question or "").lower().strip()
     intent = "GENERAL"
-    answer_type = "DESCRIPTION"
     for label, patterns in INTENT_PATTERNS:
         if any(re.search(p, q) for p in patterns):
             intent = label
             break
-    for label, patterns in ANSWER_TYPE_PATTERNS:
-        if any(re.search(p, q) for p in patterns):
-            answer_type = label
-            break
-    return {"intent": intent, "answer_type": answer_type}
+    return {"intent": intent, "answer_type": INTENT_TO_ANSWER_TYPE[intent]}
